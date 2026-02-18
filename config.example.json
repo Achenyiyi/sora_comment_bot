@@ -1,0 +1,19 @@
+{
+    "keyword": "春日野穹",
+    "backup_keywords": ["穹妹", "kasuganosora"],
+    "comment_templates": [
+        "In solitude, where we are least alone"
+    ],
+    "max_pages": 10,
+    "page_size": 20,
+    "min_request_interval": 3,
+    "max_request_interval": 8,
+    "comment_interval": 60,
+    "monitor_interval": 600,
+    "search_order": "pubdate",
+    "enable_time_range_search": true,
+    "time_range_months": 6,
+    "max_concurrent_requests": 3,
+    "log_level": "INFO",
+    "log_file": "luoxi_bot.log"
+}
