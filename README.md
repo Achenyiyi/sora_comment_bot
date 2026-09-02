@@ -9,6 +9,8 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)](https://github.com/Achenyiyi/sora_comment_bot)
 [![Async](https://img.shields.io/badge/asyncio-async%2Fawait-464646?logo=python&logoColor=white)](https://docs.python.org/3/library/asyncio.html)
 
+<img src="assets/cover.jpg" alt="Sora Comment Bot 封面：机器人评论区实拍" width="720"/>
+
 </div>
 
 ---
@@ -131,6 +133,8 @@ sora_comment_bot/
 ├── sora_comment_bot.py      # 主程序（搜索、过滤、评论、监控循环）
 ├── config.example.json      # 运行参数示例配置
 ├── cookies.json             # 登录凭据（自行创建，不入库）
+├── assets/
+│   └── cover.jpg            # README / 社交分享封面图
 ├── requirements.txt         # 依赖列表
 ├── README.md                # 项目说明
 ├── LICENSE                  # MIT 许可证
