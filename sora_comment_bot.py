@@ -15,12 +15,21 @@ from bilibili_api.utils.network import Credential
 from bilibili_api.search import OrderVideo
 
 
+# 获取脚本所在目录，确保配置文件路径正确
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def get_script_path(filename: str) -> str:
+    """获取相对于脚本目录的文件路径"""
+    return os.path.join(SCRIPT_DIR, filename)
+
+
 # 配置日志
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('luoxi_bot.log', encoding='utf-8'),
+        logging.FileHandler(get_script_path('luoxi_bot.log'), encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -121,7 +130,11 @@ class LuoxiCommentBot:
             "max_concurrent_requests": 3
         }
         
-        if config_file and os.path.exists(config_file):
+        # 如果没有指定配置文件，使用脚本目录下的默认配置文件
+        if not config_file:
+            config_file = get_script_path("config.json")
+        
+        if os.path.exists(config_file):
             try:
                 with open(config_file, 'r', encoding='utf-8') as f:
                     user_config = json.load(f)
@@ -140,9 +153,11 @@ class LuoxiCommentBot:
             set: 已评论过的视频ID集合
         """
         commented_videos_file = self.config.get("commented_videos_file", "commented_videos.json")
-        if os.path.exists(commented_videos_file):
+        # 使用绝对路径
+        commented_videos_path = get_script_path(commented_videos_file)
+        if os.path.exists(commented_videos_path):
             try:
-                with open(commented_videos_file, 'r', encoding='utf-8') as f:
+                with open(commented_videos_path, 'r', encoding='utf-8') as f:
                     data = json.load(f)
                     logger.info(f"已加载 {len(data)} 个已评论视频ID")
                     return set(data)
@@ -154,8 +169,10 @@ class LuoxiCommentBot:
     def _save_commented_videos(self):
         """保存已评论过的视频ID"""
         commented_videos_file = self.config.get("commented_videos_file", "commented_videos.json")
+        # 使用绝对路径
+        commented_videos_path = get_script_path(commented_videos_file)
         try:
-            with open(commented_videos_file, 'w', encoding='utf-8') as f:
+            with open(commented_videos_path, 'w', encoding='utf-8') as f:
                 json.dump(list(self.commented_videos), f, ensure_ascii=False, indent=2)
             logger.info(f"已保存 {len(self.commented_videos)} 个已评论视频ID")
         except Exception as e:
@@ -631,9 +648,11 @@ async def main():
         bili_jct = None
         ac_time_value = None
         
-        if os.path.exists("cookies.json"):
+        # 使用脚本目录下的cookies.json
+        cookies_path = get_script_path("cookies.json")
+        if os.path.exists(cookies_path):
             try:
-                with open("cookies.json", "r", encoding="utf-8") as f:
+                with open(cookies_path, "r", encoding="utf-8") as f:
                     cookies_data = json.load(f)
                     sessdata = cookies_data.get("SESSDATA", "")
                     bili_jct = cookies_data.get("bili_jct", "")
@@ -644,7 +663,7 @@ async def main():
         
         if not sessdata or not bili_jct:
             print("警告: 未提供完整的登录凭据，部分功能可能受限")
-            print("请确保cookies.json文件存在并包含有效的SESSDATA和bili_jct值")
+            print(f"请确保 {cookies_path} 文件存在并包含有效的SESSDATA和bili_jct值")
             sessdata = ""
             bili_jct = ""
         
@@ -652,8 +671,7 @@ async def main():
         bot = LuoxiCommentBot(
             sessdata=sessdata,
             bili_jct=bili_jct,
-            ac_time_value=ac_time_value,
-            config_file="config.json" if os.path.exists("config.json") else None
+            ac_time_value=ac_time_value
         )
         
         # 运行机器人
