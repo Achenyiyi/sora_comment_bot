@@ -1,15 +1,15 @@
 <div align="center">
 
-# Sora Comment Bot
+# Bili Oshi Bot
 
 **基于 bilibili-api-python 的 B 站关键词视频自动评论机器人**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)](https://github.com/Achenyiyi/sora_comment_bot)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)](https://github.com/Achenyiyi/bili-oshi-bot)
 [![Async](https://img.shields.io/badge/asyncio-async%2Fawait-464646?logo=python&logoColor=white)](https://docs.python.org/3/library/asyncio.html)
 
-<img src="assets/cover.jpg" alt="Sora Comment Bot 封面：机器人评论区实拍" width="720"/>
+<img src="assets/cover.jpg" alt="Bili Oshi Bot 封面：机器人评论区实拍" width="720"/>
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ## 📖 简介
 
-Sora Comment Bot 是一个异步的 B 站自动评论机器人。它按关键词搜索 B 站视频，对视频标签进行二次过滤后，向匹配的视频发送评论，并以固定间隔循环监控新投稿。
+Bili Oshi Bot 是一个异步的 B 站自动评论机器人。它按关键词搜索 B 站视频，对视频标签进行二次过滤后，向匹配的视频发送评论，并以固定间隔循环监控新投稿。
 
 典型用途：在你关注的某个主题（如特定虚拟主播 / 角色）的新视频下自动发送应援评论，持续值守、不重不漏。
 
@@ -52,8 +52,8 @@ flowchart LR
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/Achenyiyi/sora_comment_bot.git
-cd sora_comment_bot
+git clone https://github.com/Achenyiyi/bili-oshi-bot.git
+cd bili-oshi-bot
 
 # 2. 创建并激活虚拟环境（可选但推荐）
 python -m venv .venv
@@ -129,7 +129,7 @@ python sora_comment_bot.py
 ## 📁 项目结构
 
 ```
-sora_comment_bot/
+bili-oshi-bot/
 ├── sora_comment_bot.py      # 主程序（搜索、过滤、评论、监控循环）
 ├── config.example.json      # 运行参数示例配置
 ├── cookies.json             # 登录凭据（自行创建，不入库）
