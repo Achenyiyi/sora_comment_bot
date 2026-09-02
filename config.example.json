@@ -10,10 +10,8 @@
     "max_request_interval": 8,
     "comment_interval": 60,
     "monitor_interval": 600,
-    "search_order": "pubdate",
     "enable_time_range_search": true,
     "time_range_months": 6,
     "max_concurrent_requests": 3,
-    "log_level": "INFO",
-    "log_file": "luoxi_bot.log"
+    "commented_videos_file": "commented_videos.json"
 }
