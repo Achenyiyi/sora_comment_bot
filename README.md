@@ -134,7 +134,7 @@ sora_comment_bot/
 ├── config.example.json      # 运行参数示例配置
 ├── cookies.json             # 登录凭据（自行创建，不入库）
 ├── assets/
-│   └── cover.jpg            # README / 社交分享封面图
+│   └── cover.jpg            # 效果图
 ├── requirements.txt         # 依赖列表
 ├── README.md                # 项目说明
 ├── LICENSE                  # MIT 许可证
